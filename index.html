@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WhatsApp Desktop Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #eae6df;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 30%;
+  min-width: 280px;
+  background: #fff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  background: #f0f2f5;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: bold;
+}
+
+.new-chat-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.search {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.search input {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: none;
+  background: #f0f2f5;
+  outline: none;
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.chat:hover {
+  background: #f5f6f6;
+}
+
+.chat.active {
+  background: #e9edef;
+}
+
+.chat-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #bbb;
+  margin-right: 12px;
+}
+
+.chat-info h4 {
+  font-size: 15px;
+}
+
+.chat-info p {
+  font-size: 13px;
+  color: #666;
+}
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #efeae2;
+}
+
+.chat-header {
+  padding: 12px;
+  background: #f0f2f5;
+  border-bottom: 1px solid #ddd;
+  font-weight: bold;
+}
+
+.messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 60%;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.received {
+  background: #fff;
+  align-self: flex-start;
+}
+
+.sent {
+  background: #d9fdd3;
+  align-self: flex-end;
+}
+
+.input-area {
+  display: flex;
+  padding: 10px;
+  background: #f0f2f5;
+}
+
+.input-area input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+}
+
+.input-area button {
+  margin-left: 10px;
+  padding: 0 18px;
+  border-radius: 50%;
+  border: none;
+  background: #00a884;
+  color: #fff;
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.2);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay.active {
+  display: flex;
+}
+
+.modal {
+  width: 380px;
+  background: #f0f2f5;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.2);
+}
+
+.modal h3 {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: none;
+  margin-bottom: 12px;
+}
+
+.new-group {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.section-title {
+  font-size: 13px;
+  color: #666;
+  margin: 10px 0;
+}
+
+.contact {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.contact:hover {
+  background: #e9edef;
+}
+
+.modal-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #bfeee5;
+}
+
+.contact p {
+  font-size: 13px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="sidebar">
+  <div class="sidebar-header">
+    <span>Chats</span>
+    <button id="openChat" class="new-chat-btn">✏️</button>
+  </div>
+
+  <div class="search">
+    <input type="text" placeholder="Search or start new chat">
+  </div>
+
+  <div class="chat-list">
+    <div class="chat active" onclick="openChat('Aiganym 🌙')">
+      <div class="chat-avatar"></div>
+      <div class="chat-info">
+        <h4>Aiganym 🌙</h4>
+        <p>Toldyryp...</p>
+      </div>
+    </div>
+
+    <div class="chat" onclick="openChat('2f1 students')">
+      <div class="chat-avatar"></div>
+      <div class="chat-info">
+        <h4>2f1 students</h4>
+        <p>18 адам толтырды</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chat-area">
+  <div class="chat-header" id="chatHeader">Aiganym 🌙</div>
+
+  <div class="messages" id="messages">
+    <div class="message received">Сәлем 👋</div>
+    <div class="message sent">Сәлем! Қалайсың?</div>
+  </div>
+
+  <div class="input-area">
+    <input id="messageInput" type="text" placeholder="Type a message">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Новый чат</h3>
+
+    <input class="search-input" placeholder="Поиск по имени или номеру">
+
+    <div class="new-group">👥 Новая группа</div>
+
+    <p class="section-title">Часто общаетесь</p>
+
+    <div class="contact">
+      <div class="modal-avatar"></div>
+      <div>
+        <b>Bc</b>
+        <p>Aiken 🌙, Akosh 🤍</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("messageInput");
+  if (!input.value.trim()) return;
+
+  const msg = document.createElement("div");
+  msg.className = "message sent";
+  msg.textContent = input.value;
+  document.getElementById("messages").appendChild(msg);
+  input.value = "";
+}
+
+function openChat(name) {
+  document.getElementById("chatHeader").textContent = name;
+  document.getElementById("messages").innerHTML = "";
+}
+
+const openBtn = document.getElementById("openChat");
+const overlay = document.getElementById("overlay");
+
+openBtn.onclick = () => overlay.classList.add("active");
+overlay.onclick = e => {
+  if (e.target === overlay) overlay.classList.remove("active");
+};
+</script>
+
+</body>
+</html>
